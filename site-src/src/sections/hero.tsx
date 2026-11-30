@@ -6,6 +6,7 @@ import { DotPattern } from "@/components/ui/dot-pattern";
 import { ShimmerButton } from "@/components/ui/shimmer-button";
 import { VideoTrigger } from "@/components/video-trigger";
 import { Icon, Logo, SignalSquare } from "@/components/brand";
+import { SITE } from "@/config";
 
 /* ------------------------------------------------------------------ données de l'exemple (fictif) */
 const PROSPECTS = [
@@ -131,12 +132,11 @@ function RadarDemo({ className }: { className?: string }) {
           <div className="flex min-w-0 items-center gap-3">
             <Logo variant="symbolSmallLight" className="size-6 shrink-0" title="" />
             <p className="min-w-0 truncate text-[0.95rem]">
-              <strong className="font-semibold">Radar</strong>
+              <strong className="font-semibold">Ton marché</strong>
               <span className="text-ink-3"> · Agence SEO, région lyonnaise</span>
             </p>
           </div>
           <div className="flex items-center gap-3">
-            <span className="label-mono text-ink-3">Livré le 17 oct.</span>
             <span className="label-mono rounded-full border border-line-2 px-2.5 py-1 text-ink-2">Exemple fictif</span>
           </div>
         </div>
@@ -180,9 +180,9 @@ function RadarDemo({ className }: { className?: string }) {
             </div>
             <dl className="grid grid-cols-3 overflow-hidden rounded-2xl border border-line">
               {[
-                ["10", "décideurs identifiés"],
-                ["20", "messages prêts à envoyer"],
-                ["1", "diagnostic de ton acquisition"],
+                ["1", "on repère le signal"],
+                ["2", "on contacte en ton nom"],
+                ["3", "on qualifie avant ton agenda"],
               ].map(([n, l]) => (
                 <div key={l} className="flex flex-col gap-1 border-l border-line px-3 py-3 first:border-l-0 md:px-4 md:py-3.5">
                   <dt className="order-2 text-[0.78rem] leading-snug text-balance text-ink-3 md:text-[0.82rem]">{l}</dt>
@@ -205,13 +205,13 @@ function RadarDemo({ className }: { className?: string }) {
               </AnimatedList>
             </div>
             <p className="mt-auto pt-2 text-[0.9rem] text-ink-2">
-              Et 6 autres, chacun avec son décideur et ses deux messages prêts à envoyer.
+              Chaque entreprise repérée reçoit un message en ton nom. Celles qui ont un vrai projet arrivent dans ton agenda.
             </p>
           </div>
         </div>
       </div>
       <figcaption className="mt-4 text-center text-[0.86rem] text-ink-3">
-        Exemple fictif. Ton Radar porte sur ton propre marché.
+        Exemple fictif. Le travail porte sur ton propre marché.
       </figcaption>
     </figure>
   );
@@ -233,7 +233,7 @@ export function Hero() {
         <p className="rise flex items-start gap-2.5 text-[0.88rem] leading-snug font-medium text-balance text-ink-2 sm:inline-flex sm:items-center sm:rounded-full sm:border sm:border-line-2 sm:bg-card/80 sm:py-1.5 sm:pr-4 sm:pl-3 sm:backdrop-blur-sm">
           <SignalSquare className="mt-[0.42em] sm:mt-0" />
           <span>
-            Pour les agences B2B qui vivent du <span className="whitespace-nowrap">bouche-à-oreille</span>
+            Pour les agences, freelances et cabinets B2B qui vivent du <span className="whitespace-nowrap">bouche-à-oreille</span>
           </span>
         </p>
 
@@ -241,9 +241,9 @@ export function Hero() {
           className="rise display-hero mt-5 text-ink sm:mt-6 md:mt-8"
           style={{ "--d": "0.08s" } as CSSProperties}
         >
-          10 prospects chauds.
+          De vrais projets.
           <br />
-          Livrés en 72&nbsp;h.
+          Dans ton agenda.
         </h1>
 
         {/* grand écran : les boutons à droite du paragraphe, pour que la carte du Radar se montre dès le premier écran */}
@@ -252,25 +252,25 @@ export function Hero() {
           style={{ "--d": "0.18s" } as CSSProperties}
         >
           <p className="max-w-[34em] text-[1.1rem] leading-relaxed text-ink-2 md:text-[1.25rem]">
-            Les entreprises de ton marché qui recrutent, lèvent des fonds ou changent de dirigeant en ce moment. Pour
-            chacune, le décideur et le message prêt à envoyer. <strong className="font-semibold text-ink">Offert.</strong>
+            On repère les entreprises de ton marché où il se passe quelque chose. Ensuite, on leur écrit en ton nom sur
+            LinkedIn et par email, puis on les qualifie une par une. <strong className="font-semibold text-ink">Toi, tu fais juste le call.</strong>
           </p>
           <div className="xl:flex xl:flex-col xl:items-end">
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center md:mt-9 xl:mt-0">
               <ShimmerButton
-                href="#formulaire"
+                href="#appel"
                 background="#1A1A1A"
                 shimmerColor="#FF8A3D"
                 shimmerDuration="3.2s"
                 className="h-14 w-full gap-2.5 px-7 text-[1.02rem] font-semibold text-paper sm:w-auto"
               >
-                Recevoir mon Radar offert <Icon.Arrow />
+                Réserver mon appel <Icon.Arrow />
               </ShimmerButton>
-              <VideoTrigger className="w-full sm:w-auto" />
+              <VideoTrigger className="w-full sm:w-auto" duration={SITE.videoDuration} />
             </div>
             <p className="mt-4 text-[0.9rem] text-ink-3 xl:mt-3.5">
-              Un formulaire d'environ 8 minutes. <br className="sm:hidden" />
-              Aucun appel, aucune carte bancaire.
+              On calcule ensemble ce qu'on peut aller chercher <br className="sm:hidden" />
+              sur ton marché.
             </p>
           </div>
         </div>

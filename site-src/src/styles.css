@@ -218,14 +218,14 @@ dialog[data-video-dialog] { padding: 0; border: 0; background: transparent; max-
 dialog[data-video-dialog]::backdrop { background: rgb(26 26 26 / 0.82); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 dialog[data-video-dialog][open] [data-video-panel] { animation: dialog-in 0.35s cubic-bezier(0.2, 0.9, 0.25, 1) both; }
 @keyframes dialog-in { from { opacity: 0; transform: translateY(24px) scale(0.96); } }
-/* Le panneau 4:3 tient toujours dans l'écran, bouton Fermer compris.
+/* Le panneau 16:9 tient toujours dans l'écran, bouton Fermer compris.
    Écran en hauteur : le bouton au-dessus du panneau. Écran en largeur : à sa droite. */
 [data-video-stage] { container-type: size; padding: 1rem; }
 @media (min-width: 768px) and (min-height: 600px) { [data-video-stage] { padding: 2.5rem; } }
-[data-video-panel] { --close: 3.5rem; width: min(100cqw, (100cqh - 2 * var(--close)) * 4 / 3, 64rem); }
+[data-video-panel] { --close: 3.5rem; width: min(100cqw, (100cqh - 2 * var(--close)) * 16 / 9, 64rem); }
 [data-video-close] { z-index: 2; right: 0; bottom: calc(100% + 0.75rem); }
-@container (min-aspect-ratio: 4 / 3) {
-  [data-video-panel] { width: min(100cqw - 2 * var(--close), 100cqh * 4 / 3, 64rem); }
+@container (min-aspect-ratio: 16 / 9) {
+  [data-video-panel] { width: min(100cqw - 2 * var(--close), 100cqh * 16 / 9, 64rem); }
   [data-video-close] { right: auto; bottom: auto; top: 0; left: calc(100% + 0.75rem); }
 }
 /* la page ne défile pas derrière la vidéo */

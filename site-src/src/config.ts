@@ -3,13 +3,12 @@ declare const __PREVIEW__: boolean;
 
 export const SITE = {
   url: "https://www.arcane-acquisition.site/",
-  // Formulaire Tally (demande de Radar)
-  tallyEmbed: "https://tally.so/embed/dbqRED?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1",
-  tallyLink: "https://tally.so/r/dbqRED",
-  // Vidéo de présentation (Vimeo)
-  videoEmbed: "https://player.vimeo.com/video/1238198192?badge=0&autopause=0&player_id=0&app_id=58479&autoplay=1",
-  videoLink: "https://vimeo.com/1238198192",
+  // ► Lien de réservation de l'appel (Calendly). À remplacer par le lien exact de l'événement « appel découverte ».
+  bookingLink: "https://calendly.com/hakimoff183",
+  // Vidéo de présentation (fichier servi par le site, 16:9)
+  videoSrc: "/video/arcane-presentation.mp4",
+  videoDuration: "1 min 20",
 };
 
-/** true dans l'aperçu Claude : les iframes externes (Tally, Vimeo) y sont bloquées, on ouvre des liens à la place. */
+/** true dans l'aperçu Claude : les liens externes y sont bloqués. */
 export const PREVIEW = typeof __PREVIEW__ !== "undefined" && __PREVIEW__;

@@ -3,21 +3,28 @@ import { Eyebrow } from "@/components/brand";
 
 const FAQ = [
   [
-    "Pourquoi c'est offert ?",
-    "Parce que c'est la preuve la plus honnête qu'on puisse te donner : tu vois tes futurs prospects et tes futurs messages avant de dépenser un euro. Si le Radar te convainc, on te présentera notre accompagnement par email. Sinon, tu gardes tout.",
+    "Combien de rendez-vous je vais avoir ?",
+    "Ça dépend de ton marché. Dans certains, 5 rendez-vous, c'est énorme, alors que dans d'autres on en vise 50. C'est pour ça qu'on ne promet pas un chiffre au hasard : pendant l'appel, on fixe ton objectif en clients signés, à partir de ce que te rapporte un client.",
   ],
   [
-    "Est-ce que je vais devoir faire un appel ?",
-    "Non. Tu remplis le formulaire, on construit ton Radar et tu le reçois par email. Pas d'appel, pas de démo, pas de relance téléphonique.",
+    "Combien ça coûte ?",
+    "Le prix dépend de ta niche et des canaux à lancer, donc on le calcule pendant l'appel, ligne par ligne. La règle de départ ne change pas : si un seul client signé ne couvre pas l'investissement, on ne démarre pas.",
   ],
   [
-    "C'est quoi, un signal d'achat ?",
-    "Un fait public qui montre qu'une entreprise a besoin d'une agence comme la tienne maintenant : une levée de fonds, un recrutement, un nouveau dirigeant, un nouveau site. On les repère sur LinkedIn, sur les sites d'emploi et sur les sites des entreprises.",
+    "Vous écrivez vraiment en mon nom ?",
+    "Oui. On prospecte depuis ton compte LinkedIn, puis par email. Avant le premier envoi, tu valides les messages, et aucun ne part sans ton accord.",
   ],
-  ["Vous allez contacter des gens en mon nom ?", "Non. Le Radar est un document. C'est toi qui décides d'envoyer, ou non, les messages, depuis ton propre compte."],
   [
-    "Je prospecte déjà. Qu'est-ce que ça change ?",
-    "La plupart des messages de prospection partent au hasard. Les nôtres partent d'un fait précis sur l'entreprise. C'est la différence entre « je me permets de vous contacter » et « j'ai vu que vous recrutez votre premier responsable marketing ».",
+    "C'est quoi, un signal ?",
+    "Un fait public qui montre qu'il se passe quelque chose dans une entreprise : un recrutement, une levée de fonds, un nouveau dirigeant, un nouveau site. Un signal ne prouve pas un besoin, c'est pour ça qu'on qualifie chaque entreprise avant de la mettre dans ton agenda.",
+  ],
+  [
+    "Et si mes appels ne signent pas assez ?",
+    "Trouver les rendez-vous, c'est la moitié du travail. Si tes appels signent moins que tu le voudrais, on t'aide aussi à les convertir : ton discours, tes relances et ton suivi.",
+  ],
+  [
+    "J'ai déjà payé une agence de prospection. Qu'est-ce qui change ?",
+    "Tu as sûrement eu des rendez-vous avec des gens qui n'avaient ni projet ni budget. Ici, on écrit à partir d'un fait précis sur l'entreprise, puis on vérifie le projet avant de te passer le rendez-vous. Les refus et les silences, c'est nous qui les prenons.",
   ],
 ];
 
@@ -32,7 +39,7 @@ export function Faq() {
         {/* un filet sépare ce chapitre du précédent, posé sur le même fond */}
         <div className="grid gap-12 border-t border-line pt-16 md:gap-14 md:pt-24 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-20">
           <BlurFade inView direction="up" className="lg:sticky lg:top-28 lg:self-start">
-            <Eyebrow step={6}>Questions</Eyebrow>
+            <Eyebrow step={7}>Questions</Eyebrow>
             <h2 className="display-section mt-4">
               Les questions qu'on nous pose.
             </h2>

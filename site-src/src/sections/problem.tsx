@@ -3,7 +3,7 @@ import { BlurFade } from "@/components/ui/blur-fade";
 import { Eyebrow, Icon, SignalSquare } from "@/components/brand";
 import { cn } from "@/lib/utils";
 
-// Illustration : un an d'une agence qui vit de recommandations (août creux, rentrée forte).
+// Illustration : un an d'une boîte qui vit de recommandations (août creux, rentrée forte).
 const MONTHS = [
   ["janv.", 3], ["févr.", 5], ["mars", 7], ["avr.", 6], ["mai", 4], ["juin", 6],
   ["juil.", 3], ["août", 1], ["sept.", 7], ["oct.", 8], ["nov.", 5], ["déc.", 2],
@@ -70,7 +70,7 @@ function MonthsChart() {
         })}
       </div>
       <figcaption className="mt-4 text-[0.88rem] leading-snug text-ink-3">
-        Le profil type d'une agence qui vit de recommandations : un bon mois, puis un trou, sans prévenir.
+        Le profil type d'une boîte qui vit de recommandations : un bon mois, puis un trou, sans prévenir.
       </figcaption>
     </figure>
   );
@@ -96,8 +96,9 @@ export function Problem() {
               Puis plus rien.
             </h2>
             <p className="lead mt-6 max-w-[31em] text-ink-2">
-              Tes meilleurs clients arrivent par recommandation. Mais les recommandations ne préviennent pas quand elles
-              s'arrêtent. Et quand la production déborde, plus personne ne prospecte.
+              Tu signes presque tout ce qui arrive par recommandation. Le problème, c'est que tu ne décides pas quand
+              elles arrivent. Et comme tu as monté ta boîte pour faire ton métier, personne ne prospecte quand la
+              production déborde.
             </p>
           </BlurFade>
           <BlurFade inView direction="up" delay={0.1}>
@@ -109,8 +110,8 @@ export function Problem() {
           <BlurFade inView direction="up">
             <Eyebrow>Le signal d'achat</Eyebrow>
             <h3 className="display-sub mt-4 max-w-[22em]">
-              Le bon prospect n'est pas celui qui ressemble à ta cible. C'est celui qui a besoin de toi cette semaine.{" "}
-              <span className="text-ink-3">Et ça se voit.</span>
+              Le bon moment pour écrire à une entreprise, c'est quand il s'y passe quelque chose.{" "}
+              <span className="text-ink-3">Et ça se voit de l'extérieur.</span>
             </h3>
           </BlurFade>
           {/* Téléphone : les signaux s'empilent en une seule carte (chaque ligne porte sa part du cadre : rien de vide
