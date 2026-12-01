@@ -6,14 +6,9 @@ import { TypingAnimation } from "@/components/ui/typing-animation";
 import { cn } from "@/lib/utils";
 import { CheckBadge, Eyebrow, Icon, SignalSquare } from "@/components/brand";
 
+// Message envoyé depuis le compte LinkedIn du client (exemple fictif).
 const MESSAGE =
   "« Bonjour Claire, j'ai vu que vous recrutez votre premier responsable acquisition. Félicitations pour la croissance. J'ai repéré 3\u00A0sujets sur lesquels vos concurrents se positionnent déjà sur Google. Je vous les envoie ? »";
-
-// Aperçu du message email de la fiche (exemple fictif) : l'objet et la première ligne.
-const EMAIL = {
-  subject: "3\u00A0sujets SEO pour votre futur responsable acquisition",
-  opening: "Bonjour Claire, en voyant votre offre pour un premier responsable acquisition, j'ai regardé votre marché sur Google.",
-};
 
 function Row({ label, children, accent }: { label: string; children: ReactNode; accent?: boolean }) {
   return (
@@ -29,8 +24,8 @@ function Fiche() {
     <article className="flex h-full flex-col">
       <header className="flex items-center justify-between gap-4 border-b border-line px-6 py-4 md:px-7">
         <p className="text-[0.95rem] leading-snug">
-          <strong className="block font-semibold sm:inline">Fiche prospect</strong>{" "}
-          <span className="text-ink-3">1&nbsp;sur&nbsp;10</span>
+          <strong className="block font-semibold sm:inline">Fiche de rendez-vous</strong>{" "}
+          <span className="text-ink-3">reçue avant ton appel</span>
         </p>
         <span className="label-mono shrink-0 rounded-full border border-line-2 px-2.5 py-1 whitespace-nowrap text-ink-2">Exemple fictif</span>
       </header>
@@ -47,30 +42,23 @@ function Fiche() {
           La fondatrice, qui dirige aussi le marketing.{" "}
           <span className="text-[0.9rem] text-ink-3 md:block">Profil LinkedIn inclus.</span>
         </Row>
-        <Row label="Pourquoi maintenant">
-          La personne recrutée voudra des premiers résultats en 90&nbsp;jours. Le SEO et le contenu seront sur sa liste.
-        </Row>
-        <Row label="Message LinkedIn">
+        <Row label="Premier message">
           <div className="rounded-2xl rounded-tl-md bg-paper-2 px-4 py-3.5 text-ink">
             <TypingAnimation as="p" duration={22} startOnView delay={250}>
               {MESSAGE}
             </TypingAnimation>
           </div>
+          <p className="mt-2 text-[0.9rem] leading-snug text-ink-3">Envoyé depuis ton compte LinkedIn, après ta validation.</p>
         </Row>
-        <Row label="Message email">
-          <div className="rounded-2xl border border-line bg-paper/60 px-4 py-3 text-[0.9rem] leading-snug">
-            <p>
-              <span className="text-ink-3">Objet&nbsp;:</span> <span className="font-medium text-ink">{EMAIL.subject}</span>
-            </p>
-            <p className="mt-1.5 overflow-hidden whitespace-nowrap text-ink-2 [mask-image:linear-gradient(to_right,#000_70%,transparent)]">
-              {EMAIL.opening}
-            </p>
-          </div>
-          <p className="mt-2 text-[0.9rem] leading-snug text-ink-3">Une version plus complète, dans le ton de ton agence.</p>
+        <Row label="Qualification">
+          Elle veut être visible sur Google avant l'arrivée de sa recrue, et c'est elle qui décide.
+        </Row>
+        <Row label="Rendez-vous">
+          <span className="font-medium">Jeudi, 10&nbsp;h, dans ton agenda.</span>
         </Row>
       </dl>
       <footer className="flex flex-wrap gap-x-6 gap-y-2 border-t border-line bg-paper/60 px-6 py-4 text-[0.88rem] text-ink-2 md:px-7">
-        {["Signal daté et sourcé", "Décideur identifié", "Deux messages prêts"].map((t) => (
+        {["Signal daté et sourcé", "Projet vérifié avant l'appel", "Tu sais à qui tu parles"].map((t) => (
           <span key={t} className="inline-flex items-center gap-2">
             <CheckBadge className="size-5" />
             {t}
@@ -119,11 +107,9 @@ function MiniMap() {
 
 function MiniDoc() {
   const lines = [
-    "D'où viennent tes clients",
-    <>
-      Ta dépendance au <span className="whitespace-nowrap">bouche-à-oreille</span>
-    </>,
-    "Ce que te coûtent tes mois creux, en euros",
+    "Écrits à partir du signal réel",
+    "Dans ton ton, tutoiement ou vouvoiement",
+    "Validés par toi avant le premier envoi",
   ];
   return (
     <Tile>
@@ -150,16 +136,16 @@ const spot = { gradientColor: "#F2EDE3", gradientFrom: "#B8B1A5", gradientTo: "#
 
 export function Contents() {
   return (
-    <section id="radar" className="border-y border-line bg-paper-2 py-24 md:py-32">
+    <section id="service" className="border-y border-line bg-paper-2 py-24 md:py-32">
       <div className="wrap">
         <BlurFade inView direction="up" className="max-w-[46rem]">
-          <Eyebrow step={3}>Le livrable</Eyebrow>
+          <Eyebrow step={3}>Ce qu'on fait</Eyebrow>
           <h2 className="display-section mt-4">
-            Ce que contient ton Radar.
+            De la cible jusqu'au rendez-vous.
           </h2>
           <p className="lead mt-5 text-ink-2">
-            Dix fiches comme celle-ci, prêtes à l'emploi.
-            <br className="max-sm:hidden" /> Tu n'as rien à chercher, rien à rédiger.
+            On s'occupe de toute la prospection, du choix de la cible à la prise de rendez-vous. Ensuite, avant chaque
+            appel, tu reçois une fiche comme celle-ci.
           </p>
         </BlurFade>
 
@@ -173,10 +159,10 @@ export function Contents() {
             <MagicCard className={cardSkin} {...spot}>
               <BentoCard
                 className="text-pretty"
-                name="La carte de ton marché"
-                eyebrow="Inclus"
+                name="Ta cible, calée avec toi"
+                eyebrow="Au départ"
                 background={<MiniMap />}
-                description="Combien d'entreprises correspondent à ton client idéal sur ta zone. Et combien montrent un signal chaque mois (estimation)."
+                description="On regarde d'abord quels clients te paient le mieux. Ensuite, on repère sur ton marché les entreprises qui leur ressemblent et où il se passe quelque chose."
               />
             </MagicCard>
           </BlurFade>
@@ -184,15 +170,10 @@ export function Contents() {
             <MagicCard className={cardSkin} {...spot}>
               <BentoCard
                 className="text-pretty"
-                name="Ton diagnostic d'une page"
-                eyebrow="Inclus"
+                name="Des messages que tu valides"
+                eyebrow="Avant l'envoi"
                 background={<MiniDoc />}
-                description={
-                  <>
-                    D'où viennent tes clients, ta dépendance au <span className="whitespace-nowrap">bouche-à-oreille</span>, et ce que te
-                    coûtent tes mois creux, en euros.
-                  </>
-                }
+                description="Aucun message ne part sans ton accord. Comme ils partent de ce qui se passe chez l'entreprise, ils ne ressemblent pas à de la prospection de masse."
               />
             </MagicCard>
           </BlurFade>
@@ -203,14 +184,14 @@ export function Contents() {
                   <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-paper-2 text-ink md:row-span-2">
                     <Icon.Message />
                   </span>
-                  <h3 className="font-display text-[1.35rem] leading-tight font-bold tracking-[-0.02em]">Des messages à ton nom</h3>
+                  <h3 className="font-display text-[1.35rem] leading-tight font-bold tracking-[-0.02em]">Plusieurs canaux, à ton nom</h3>
                   <p className="col-span-2 max-w-[36em] text-[0.98rem] leading-relaxed text-ink-2 md:col-span-1 md:col-start-2">
-                    Écrits à partir du signal réel, jamais d'un modèle générique.
-                    <br className="max-md:hidden" /> Tu les envoies depuis ton compte, si tu le veux.
+                    On prospecte depuis ton compte LinkedIn, puis par email depuis des boîtes préparées pour ça.
+                    <br className="max-md:hidden" /> Selon ta cible, on ajoute d'autres canaux.
                   </p>
                 </div>
                 <ul className="flex flex-wrap gap-2 md:pl-15 xl:flex-nowrap xl:pl-0">
-                  {["Message LinkedIn", "Message email", "Dans le ton de ton agence"].map((t) => (
+                  {["Ton compte LinkedIn", "Email", "D'autres canaux selon ta cible"].map((t) => (
                     <li key={t} className="rounded-full border border-line bg-paper px-3.5 py-1.5 text-[0.86rem] font-medium whitespace-nowrap text-ink-2">
                       {t}
                     </li>

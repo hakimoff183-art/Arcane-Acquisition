@@ -8,7 +8,7 @@ export function SiteFooter() {
         <div>
           <Logo variant="horizontalDark" className="h-10 w-auto" title="Arcane Acquisition" />
           <p className="mt-5 max-w-[26em] text-[0.98rem] leading-relaxed text-fog">
-            Le Radar des agences B2B qui vivent du <span className="whitespace-nowrap">bouche-à-oreille</span> : les entreprises de ton marché qui ont besoin de toi cette semaine.
+            On remplit l'agenda des agences, freelances et cabinets B2B avec des entreprises qui ont un vrai projet.
           </p>
         </div>
         {/* téléphone : deux colonnes lues de haut en bas, cibles de 44 px ; tablette : une seule ligne ; ordinateur : à droite */}
@@ -26,10 +26,10 @@ export function SiteFooter() {
             ))}
           </ul>
           <a
-            href="#formulaire"
+            href="#appel"
             className="mt-1 inline-flex min-h-11 items-center gap-2 rounded-md font-semibold whitespace-nowrap text-paper transition-colors hover:text-fog md:mt-0 md:min-h-0 lg:mt-4"
           >
-            Recevoir mon Radar <Icon.Arrow />
+            Réserver mon appel <Icon.Arrow />
           </a>
         </nav>
       </div>

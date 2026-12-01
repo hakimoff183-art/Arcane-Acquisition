@@ -20,12 +20,12 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 
 const META = {
-  title: "Arcane Acquisition — 10 prospects chauds en 72 h",
+  title: "Arcane Acquisition : de vrais projets dans ton agenda",
   description:
-    "Pour les agences B2B qui vivent du bouche-à-oreille : 10 entreprises de ton marché qui ont besoin de toi maintenant, avec le décideur et le message prêt à envoyer. Livré par email en 72 h. Offert.",
-  ogTitle: "10 prospects chauds. Livrés en 72 h.",
+    "Pour les agences, freelances et cabinets B2B qui vivent du bouche-à-oreille : on repère les entreprises où il se passe quelque chose, on leur écrit en ton nom et on les qualifie. Toi, tu fais juste le call.",
+  ogTitle: "De vrais projets. Dans ton agenda.",
   ogDescription:
-    "Les entreprises de ton marché qui recrutent, lèvent des fonds ou changent de dirigeant, avec le message prêt à envoyer. Un formulaire, aucun appel. Offert.",
+    "On repère les entreprises de ton marché où il se passe quelque chose, on les contacte en ton nom sur LinkedIn et par email, puis on les qualifie. Toi, tu fais juste le call.",
   url: "https://www.arcane-acquisition.site/",
 };
 
@@ -124,7 +124,7 @@ if (PREVIEW) {
 <meta property="og:image" content="${META.url}og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Arcane Acquisition : 10 prospects chauds, livrés en 72 h.">
+<meta property="og:image:alt" content="Arcane Acquisition : de vrais projets dans ton agenda.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F9F6F0">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -133,8 +133,6 @@ if (PREVIEW) {
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/inter-display-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="dns-prefetch" href="https://tally.so">
-<link rel="dns-prefetch" href="https://player.vimeo.com">
 ${jsFlag}
 <style>${css}</style>
 </head>

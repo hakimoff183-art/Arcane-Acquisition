@@ -3,8 +3,9 @@ import { cn } from "@/lib/utils";
 import { Logo } from "@/components/brand";
 
 const NAV = [
-  { href: "#radar", label: "Le Radar" },
+  { href: "#service", label: "Ce qu'on fait" },
   { href: "#etapes", label: "Comment ça marche" },
+  { href: "#roi", label: "Ce que ça rapporte" },
   { href: "#pour-qui", label: "Pour qui" },
   { href: "#questions", label: "Questions" },
 ];
@@ -38,11 +39,11 @@ export function SiteHeader() {
           ))}
         </nav>
         <a
-          href="#formulaire"
+          href="#appel"
           className="inline-flex h-11 shrink-0 items-center gap-2 justify-self-end rounded-full bg-ink px-[1.125rem] text-[0.88rem] font-semibold whitespace-nowrap text-paper transition-colors hover:bg-ink/85"
         >
-          <span className="hidden min-[375px]:inline">Recevoir mon Radar</span>
-          <span className="min-[375px]:hidden">Mon Radar</span>
+          <span className="hidden min-[375px]:inline">Réserver mon appel</span>
+          <span className="min-[375px]:hidden">Mon appel</span>
         </a>
       </div>
     </header>

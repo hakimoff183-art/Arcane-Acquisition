@@ -5,6 +5,7 @@ import { Problem } from "@/sections/problem";
 import { Video } from "@/sections/video";
 import { Contents } from "@/sections/contents";
 import { Process } from "@/sections/process";
+import { Roi } from "@/sections/roi";
 import { Who } from "@/sections/who";
 import { Faq } from "@/sections/faq";
 import { Apply } from "@/sections/apply";
@@ -27,6 +28,7 @@ export function App() {
         <Video />
         <Contents />
         <Process />
+        <Roi />
         <Who />
         <Faq />
         <Apply />

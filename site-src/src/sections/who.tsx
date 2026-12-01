@@ -2,11 +2,11 @@ import { BlurFade } from "@/components/ui/blur-fade";
 import { CheckBadge, Eyebrow } from "@/components/brand";
 
 const CRITERIA = [
-  ["Métier", "Tu diriges une agence B2B : SEO, web, publicité en ligne, branding, vidéo ou contenu."],
-  ["Chiffre d'affaires", "Ton agence fait 10 000 € par mois ou plus. Entre 5 000 et 10 000 €, tu passes sur liste d'attente."],
+  ["Métier", "Tu vends un service : en agence, en freelance ou en cabinet. SEO, site, publicité, branding, vidéo, contenu, conseil…"],
   ["Clients", "Tes clients sont des entreprises, pas des particuliers."],
   ["Panier", "Un client te rapporte au moins 1 500 € par mois, ou 5 000 € par projet."],
-  ["Capacité", "Tu peux accueillir 2 à 4 nouveaux clients dans les 3 prochains mois."],
+  ["Capacité", "Tu peux accueillir de nouveaux clients dans les 3 prochains mois."],
+  ["Les appels", "Tu prends les rendez-vous toi-même, ou quelqu'un de ton équipe le fait."],
 ];
 
 // espaces insécables : « 10 000 € », « 2 à 4 » ou « 3 prochains mois » ne se coupent jamais en fin de ligne
@@ -17,12 +17,12 @@ export function Who() {
     <section id="pour-qui" className="pt-24 pb-16 md:pt-32 md:pb-24">
       <div className="wrap grid gap-12 md:gap-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-20">
         <BlurFade inView direction="up" className="lg:sticky lg:top-28 lg:self-start">
-          <Eyebrow step={5}>Pour qui</Eyebrow>
+          <Eyebrow step={6}>Pour qui</Eyebrow>
           <h2 className="display-section mt-4">
-            Offert, mais pas à tout le monde.
+            On ne dit pas oui à tout le monde.
           </h2>
           <p className="lead mt-6 max-w-[28em] text-ink-2">
-            On ne construit un Radar que si on peut t'apporter de vrais clients.
+            On ne démarre que si un seul client signé couvre ton investissement. Ces critères servent à le vérifier.
           </p>
         </BlurFade>
         <div>
@@ -42,7 +42,7 @@ export function Who() {
             ))}
           </ul>
           <p className="mt-5 max-w-[34em] text-[0.96rem] leading-relaxed text-ink-3 md:mt-6">
-            Pas dans les critères ? On te répond par email, franchement. Un Radar sur un marché trop étroit ne t'apporterait rien.
+            Pas dans les critères ? On te le dit pendant l'appel, franchement, parce qu'un accompagnement qui ne se rembourse pas ne te servirait à rien.
           </p>
         </div>
       </div>

@@ -28,7 +28,7 @@ export function SignalSquare({ className }: { className?: string }) {
 }
 
 /** Nombre de sections numérotées dans la page (voir Eyebrow). */
-export const SECTION_COUNT = 7;
+export const SECTION_COUNT = 8;
 
 /**
  * Petit titre au-dessus d'un titre de section. Avec `step`, une rangée de points le précède :

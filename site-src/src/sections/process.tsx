@@ -42,23 +42,23 @@ function Mechanism() {
     <figure className="relative overflow-hidden rounded-[28px] bg-night-2 ring-1 ring-night-line">
       <div ref={container} className="relative flex items-center justify-between gap-4 px-4 py-8 sm:px-10 md:py-12">
         <div className="flex flex-col gap-5 md:gap-6">
-          <Node ref={form} label="Ton formulaire" accent>
+          <Node ref={form} label="Ta cible" accent>
             <Icon.Form />
           </Node>
-          <Node ref={li} label="LinkedIn">
+          <Node ref={li} label="Ton LinkedIn">
             <Icon.Profile />
           </Node>
-          <Node ref={jobs} label="Sites d'emploi">
-            <Icon.Briefcase />
+          <Node ref={jobs} label="Email">
+            <Icon.Message />
           </Node>
-          <Node ref={sites} label="Sites des entreprises">
+          <Node ref={sites} label="Signaux publics">
             <Icon.Globe />
           </Node>
         </div>
-        <Node ref={radar} label="Ton Radar" big>
+        <Node ref={radar} label="Qualification" big>
           <Logo variant="symbolSmallDark" className="size-10 md:size-12" title="" />
         </Node>
-        <Node ref={inbox} label="Ta boîte mail" sub={"sous 72\u00A0h"}>
+        <Node ref={inbox} label="Ton agenda" sub="les vrais projets">
           <Icon.Inbox />
         </Node>
 
@@ -69,16 +69,34 @@ function Mechanism() {
         <AnimatedBeam {...beam} fromRef={radar} toRef={inbox} duration={3.6} delay={0.6} gradientStopColor="#FF6600" />
       </div>
       <figcaption className="border-t border-night-line px-6 py-4 text-[0.86rem] text-fog-2 sm:px-10">
-        Tu décris ta cible. On croise les signaux publics de ton marché. Tu reçois les fiches.
+        On repère les signaux et on écrit en ton nom. Après la qualification, seuls les vrais projets arrivent dans ton agenda.
       </figcaption>
     </figure>
   );
 }
 
 const STEPS = [
-  { n: "01", stat: 8, unit: "min", title: "Tu remplis le formulaire", text: "Ton agence, ton offre, ton client idéal et ta zone." },
-  { n: "02", stat: 10, unit: "prospects", title: "On construit ton Radar", text: "On repère les signaux sur ton marché, on identifie chaque décideur et on écrit les messages." },
-  { n: "03", stat: 72, unit: "h", title: "Tu le reçois par email", text: "Tes 10\u00A0prospects, leurs messages et la carte de ton marché." },
+  {
+    n: "01",
+    stat: 1,
+    unit: "appel",
+    title: "On fixe ton objectif",
+    text: "On regarde ton marché et ce que te rapporte un client. Ensuite, on fixe ensemble l'objectif en clients signés.",
+  },
+  {
+    n: "02",
+    stat: 15,
+    unit: "jours",
+    title: "On prépare les canaux",
+    text: "LinkedIn démarre tout de suite depuis ton compte. Pendant que les boîtes mail chauffent, tu valides les messages.",
+  },
+  {
+    n: "03",
+    stat: 45,
+    unit: "jours",
+    title: "Tu fais les appels",
+    text: "On contacte, on relance et on qualifie. Toi, tu reçois les rendez-vous avec leur fiche, puis on fait le bilan.",
+  },
 ];
 
 export function Process() {
@@ -89,11 +107,13 @@ export function Process() {
           <BlurFade inView direction="up">
             <Eyebrow step={4} tone="dark">Comment ça marche</Eyebrow>
             <h2 className="display-section mt-4">
-              Trois étapes.
+              45 jours.
               <br />
-              Aucun appel.
+              Tu fais juste le call.
             </h2>
-            <p className="lead mt-6 max-w-[28em] text-fog">Tu remplis un formulaire. Tu reçois tes prospects. C'est tout.</p>
+            <p className="lead mt-6 max-w-[28em] text-fog">
+              Tu nous donnes accès à ton LinkedIn et tu valides les messages. Le reste, jusqu'à ton agenda, c'est pour nous.
+            </p>
           </BlurFade>
           <BlurFade inView direction="up" delay={0.1}>
             <Mechanism />
@@ -132,17 +152,17 @@ export function Process() {
 
         <div className="mt-12 flex flex-col gap-7 border-t border-night-line pt-9 md:mt-14 md:flex-row md:items-center md:justify-between md:gap-8 md:pt-10">
           <p className="max-w-[32em] text-[1.15rem] leading-snug font-medium tracking-[-0.015em] text-balance md:text-[1.3rem]">
-            Même si tu ne vas pas plus loin, tu gardes les 10&nbsp;prospects et les messages. Les conversations qu'ils
-            déclenchent sont à toi.
+            Combien de rendez-vous ? Ça dépend de ton marché. Dans certains, 5&nbsp;rendez-vous, c'est énorme, alors
+            que dans d'autres on en vise 50. C'est pour ça qu'on calcule ton objectif avant de commencer.
           </p>
           <ShimmerButton
-            href="#formulaire"
+            href="#appel"
             background="#F9F6F0"
             shimmerColor="#FF6600"
             shimmerDuration="3.2s"
             className="h-14 w-full shrink-0 gap-2.5 border-ink/10 px-7 text-[1.02rem] font-semibold text-ink transition-[transform,box-shadow] hover:shadow-[0_0_0_5px_rgb(249_246_240/0.14)] sm:w-auto sm:self-start md:self-auto"
           >
-            Recevoir mon Radar offert <Icon.Arrow />
+            Réserver mon appel <Icon.Arrow />
           </ShimmerButton>
         </div>
       </div>

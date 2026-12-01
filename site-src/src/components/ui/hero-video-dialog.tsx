@@ -5,7 +5,7 @@ import { OPEN_VIDEO } from "@/lib/video";
 // Magic UI — HeroVideoDialog (API de @magicui/hero-video-dialog).
 // Fenêtre native <dialog> : focus piégé, touche Échap, et la vidéo ne se charge qu'au clic.
 // Ajouts : `thumbnail` (vignette dessinée en HTML au lieu d'une image), `fallbackHref` (lien direct si l'intégration est impossible).
-// Le panneau 4:3 et son bouton Fermer tiennent toujours dans l'écran : voir « vidéo : la fenêtre » dans styles.css.
+// Le panneau 16:9 et son bouton Fermer tiennent toujours dans l'écran : voir « vidéo : la fenêtre » dans styles.css.
 type AnimationStyle = "from-bottom" | "from-center" | "fade";
 
 interface HeroVideoProps {
@@ -89,16 +89,16 @@ export function HeroVideoDialog({
           </span>
         </span>
       </Trigger>
-      {/* sans JavaScript, la vignette mène à la vidéo sur Vimeo */}
+      {/* sans JavaScript, la vignette mène directement au fichier vidéo */}
       {Trigger === "button" && fallbackHref && (
         <noscript>
           <a href={fallbackHref} target="_blank" rel="noopener" aria-label={label} className="absolute inset-0 rounded-[inherit]" />
         </noscript>
       )}
 
-      <dialog ref={dialogRef} data-video-dialog="" aria-label="Vidéo de présentation du Radar">
+      <dialog ref={dialogRef} data-video-dialog="" aria-label="Vidéo de présentation d'Arcane Acquisition">
         <div data-video-stage="" className="on-dark flex size-full items-center justify-center">
-          <div data-video-panel="" className="relative aspect-[4/3]">
+          <div data-video-panel="" className="relative aspect-video">
             {/* premier élément focalisable : le focus arrive ici à l'ouverture, Échap reste dans la page */}
             <button
               type="button"
@@ -112,16 +112,19 @@ export function HeroVideoDialog({
               </svg>
             </button>
             <div className="relative isolate size-full overflow-hidden rounded-2xl bg-night ring-1 ring-paper/15">
-              {open && (
-                <iframe
-                  src={videoSrc}
-                  title="Présentation du Radar"
-                  className="size-full"
-                  allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  allowFullScreen
-                />
-              )}
+              {open &&
+                (/\.(mp4|webm)(\?|$)/.test(videoSrc) ? (
+                  <video src={videoSrc} title="Présentation d'Arcane Acquisition" className="size-full" controls autoPlay playsInline preload="metadata" />
+                ) : (
+                  <iframe
+                    src={videoSrc}
+                    title="Présentation d'Arcane Acquisition"
+                    className="size-full"
+                    allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                  />
+                ))}
             </div>
           </div>
         </div>
