@@ -3,8 +3,8 @@ declare const __PREVIEW__: boolean;
 
 export const SITE = {
   url: "https://www.arcane-acquisition.site/",
-  // ► Lien de réservation de l'appel (Calendly). À remplacer par le lien exact de l'événement « appel découverte ».
-  bookingLink: "https://calendly.com/hakimoff183",
+  // ► Lien de réservation de l'appel découverte (Calendly, 15 min).
+  bookingLink: "https://calendly.com/hakimoff183/15min",
   // Vidéo de présentation (fichier servi par le site, 16:9)
   videoSrc: "/video/arcane-presentation.mp4",
   videoDuration: "1 min 20",
